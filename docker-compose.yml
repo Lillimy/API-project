@@ -1,0 +1,14 @@
+services:
+  assignment:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      FIRESTORE_API_KEY: ${FIRESTORE_API_KEY}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY}
+      PORT: ${PORT}
+    restart: unless-stopped
+    volumes:
+      - ./.secrets:/root/.secrets:ro
+    ports:
+      - '${PORT}:${PORT}'
